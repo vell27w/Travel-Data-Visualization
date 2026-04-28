@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nit.project.mapper.UserRecommendationMapper">
+
+    <resultMap id="BaseResultMap" type="com.nit.project.entity.UserRecommendation">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="poi_id" property="poiId"/>
+        <result column="score" property="score"/>
+        <result column="rank_order" property="rankOrder"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <select id="findByUserId" resultMap="BaseResultMap">
+        SELECT * FROM user_recommendations
+        WHERE user_id = #{userId}
+        ORDER BY rank_order
+        LIMIT #{limit}
+    </select>
+
+    <insert id="insert" parameterType="com.nit.project.entity.UserRecommendation">
+        INSERT INTO user_recommendations (user_id, poi_id, score, rank_order)
+        VALUES (#{userId}, #{poiId}, #{score}, #{rankOrder})
+    </insert>
+
+    <delete id="deleteByUserId">
+        DELETE FROM user_recommendations WHERE user_id = #{userId}
+    </delete>
+
+    <insert id="batchInsert" parameterType="java.util.List">
+        INSERT INTO user_recommendations (user_id, poi_id, score, rank_order) VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.userId}, #{item.poiId}, #{item.score}, #{item.rankOrder})
+        </foreach>
+    </insert>
+
+</mapper>

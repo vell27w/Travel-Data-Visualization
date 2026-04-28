@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nit.project.mapper.BasicStatsMapper">
+
+    <resultMap id="BaseResultMap" type="com.nit.project.entity.BasicStats">
+        <id column="id" property="id"/>
+        <result column="stats_type" property="statsType"/>
+        <result column="stats_name" property="statsName"/>
+        <result column="stats_value" property="statsValue"/>
+        <result column="created_at" property="createdAt"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="BaseResultMap">
+        SELECT * FROM basic_stats ORDER BY stats_type, stats_name
+    </select>
+
+    <select id="findById" resultMap="BaseResultMap">
+        SELECT * FROM basic_stats WHERE id = #{id}
+    </select>
+
+    <select id="findByStatsType" resultMap="BaseResultMap">
+        SELECT * FROM basic_stats WHERE stats_type = #{statsType}
+    </select>
+
+    <select id="findByStatsName" resultMap="BaseResultMap">
+        SELECT * FROM basic_stats WHERE stats_name = #{statsName}
+    </select>
+
+    <select id="count" resultType="int">
+        SELECT COUNT(*) FROM basic_stats
+    </select>
+
+    <insert id="insert" parameterType="com.nit.project.entity.BasicStats" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO basic_stats (stats_type, stats_name, stats_value)
+        VALUES (#{statsType}, #{statsName}, #{statsValue})
+    </insert>
+
+</mapper>

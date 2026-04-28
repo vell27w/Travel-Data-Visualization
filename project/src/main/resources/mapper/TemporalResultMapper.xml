@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nit.project.mapper.TemporalResultMapper">
+
+    <resultMap id="BaseResultMap" type="com.nit.project.entity.TemporalResult">
+        <id column="id" property="id"/>
+        <result column="time_type" property="timeType"/>
+        <result column="time_value" property="timeValue"/>
+        <result column="comment_count" property="commentCount"/>
+        <result column="avg_rating" property="avgRating"/>
+        <result column="avg_sentiment" property="avgSentiment"/>
+        <result column="created_at" property="createdAt"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="BaseResultMap">
+        SELECT * FROM temporal_results ORDER BY time_type, time_value
+    </select>
+
+    <select id="findById" resultMap="BaseResultMap">
+        SELECT * FROM temporal_results WHERE id = #{id}
+    </select>
+
+    <select id="findByTimeType" resultMap="BaseResultMap">
+        SELECT * FROM temporal_results WHERE time_type = #{timeType} ORDER BY time_value
+    </select>
+
+    <select id="count" resultType="int">
+        SELECT COUNT(*) FROM temporal_results
+    </select>
+
+    <insert id="insert" parameterType="com.nit.project.entity.TemporalResult" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO temporal_results (time_type, time_value, comment_count, avg_rating, avg_sentiment)
+        VALUES (#{timeType}, #{timeValue}, #{commentCount}, #{avgRating}, #{avgSentiment})
+    </insert>
+
+</mapper>

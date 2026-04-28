@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nit.project.mapper.RecommendConfigMapper">
+
+    <resultMap id="BaseResultMap" type="com.nit.project.entity.RecommendConfig">
+        <id column="id" property="id"/>
+        <result column="config_key" property="configKey"/>
+        <result column="config_value" property="configValue"/>
+        <result column="description" property="description"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="BaseResultMap">
+        SELECT * FROM recommend_config
+    </select>
+
+    <select id="findByKey" resultMap="BaseResultMap">
+        SELECT * FROM recommend_config
+        WHERE config_key = #{configKey}
+    </select>
+
+    <insert id="insert" parameterType="com.nit.project.entity.RecommendConfig">
+        INSERT INTO recommend_config (config_key, config_value, description)
+        VALUES (#{configKey}, #{configValue}, #{description})
+    </insert>
+
+    <update id="updateByKey" parameterType="com.nit.project.entity.RecommendConfig">
+        UPDATE recommend_config
+        SET config_value = #{configValue}
+        WHERE config_key = #{configKey}
+    </update>
+
+    <update id="updateValue">
+        UPDATE recommend_config
+        SET config_value = #{configValue}
+        WHERE config_key = #{configKey}
+    </update>
+
+</mapper>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nit.project.mapper.AlsModelStatusMapper">
+
+    <resultMap id="BaseResultMap" type="com.nit.project.entity.AlsModelStatus">
+        <id column="id" property="id"/>
+        <result column="status" property="status"/>
+        <result column="last_run_time" property="lastRunTime"/>
+        <result column="user_coverage" property="userCoverage"/>
+        <result column="matrix_size" property="matrixSize"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="BaseResultMap">
+        SELECT * FROM als_model_status ORDER BY id DESC
+    </select>
+
+    <select id="findLatest" resultMap="BaseResultMap">
+        SELECT * FROM als_model_status ORDER BY id DESC LIMIT 1
+    </select>
+
+    <insert id="insert" parameterType="com.nit.project.entity.AlsModelStatus">
+        INSERT INTO als_model_status (status, last_run_time, user_coverage, matrix_size)
+        VALUES (#{status}, #{lastRunTime}, #{userCoverage}, #{matrixSize})
+    </insert>
+
+    <update id="updateStatus" parameterType="com.nit.project.entity.AlsModelStatus">
+        UPDATE als_model_status
+        SET status = #{status}, last_run_time = #{lastRunTime},
+            user_coverage = #{userCoverage}, matrix_size = #{matrixSize}
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateLatest">
+        UPDATE als_model_status
+        SET status = #{status}, last_run_time = #{lastRunTime},
+            user_coverage = #{userCoverage}, matrix_size = #{matrixSize}
+        WHERE id = (SELECT id FROM (SELECT id FROM als_model_status ORDER BY id DESC LIMIT 1) AS t)
+    </update>
+
+</mapper>

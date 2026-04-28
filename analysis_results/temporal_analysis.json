@@ -1,0 +1,427 @@
+{
+  "temporal_features": {
+    "yearly_distribution": [
+      {
+        "year": 2015,
+        "comment_count": 1,
+        "avg_rating": 5.0,
+        "avg_sentiment": null
+      },
+      {
+        "year": 2016,
+        "comment_count": 180,
+        "avg_rating": 4.595375722543353,
+        "avg_sentiment": null
+      },
+      {
+        "year": 2017,
+        "comment_count": 23,
+        "avg_rating": 4.6,
+        "avg_sentiment": null
+      },
+      {
+        "year": 2018,
+        "comment_count": 31,
+        "avg_rating": 4.466666666666667,
+        "avg_sentiment": null
+      },
+      {
+        "year": 2019,
+        "comment_count": 4861,
+        "avg_rating": 4.7153427638737755,
+        "avg_sentiment": null
+      },
+      {
+        "year": 2020,
+        "comment_count": 5017,
+        "avg_rating": 4.780128604024061,
+        "avg_sentiment": null
+      },
+      {
+        "year": 2021,
+        "comment_count": 4318,
+        "avg_rating": 4.752089801767375,
+        "avg_sentiment": null
+      },
+      {
+        "year": 2022,
+        "comment_count": 2729,
+        "avg_rating": 4.7614439895794565,
+        "avg_sentiment": null
+      },
+      {
+        "year": 2023,
+        "comment_count": 3149,
+        "avg_rating": 4.746925566343042,
+        "avg_sentiment": null
+      },
+      {
+        "year": 2024,
+        "comment_count": 5942,
+        "avg_rating": 4.837545126353791,
+        "avg_sentiment": null
+      },
+      {
+        "year": 2025,
+        "comment_count": 10364,
+        "avg_rating": 4.8551534765127,
+        "avg_sentiment": null
+      },
+      {
+        "year": 2026,
+        "comment_count": 1093,
+        "avg_rating": 4.75941230486685,
+        "avg_sentiment": null
+      }
+    ],
+    "monthly_distribution": [
+      {
+        "month": 1,
+        "month_name": "一月",
+        "comment_count": 2795,
+        "avg_rating": 4.806581352833638
+      },
+      {
+        "month": 2,
+        "month_name": "二月",
+        "comment_count": 3015,
+        "avg_rating": 4.777436946148603
+      },
+      {
+        "month": 3,
+        "month_name": "三月",
+        "comment_count": 2955,
+        "avg_rating": 4.813606386671295
+      },
+      {
+        "month": 4,
+        "month_name": "四月",
+        "comment_count": 3679,
+        "avg_rating": 4.81438127090301
+      },
+      {
+        "month": 5,
+        "month_name": "五月",
+        "comment_count": 4257,
+        "avg_rating": 4.807618129218901
+      },
+      {
+        "month": 6,
+        "month_name": "六月",
+        "comment_count": 3049,
+        "avg_rating": 4.781512605042017
+      },
+      {
+        "month": 7,
+        "month_name": "七月",
+        "comment_count": 3383,
+        "avg_rating": 4.762624735409737
+      },
+      {
+        "month": 8,
+        "month_name": "八月",
+        "comment_count": 3610,
+        "avg_rating": 4.767349260523322
+      },
+      {
+        "month": 9,
+        "month_name": "九月",
+        "comment_count": 2152,
+        "avg_rating": 4.760617760617761
+      },
+      {
+        "month": 10,
+        "month_name": "十月",
+        "comment_count": 3119,
+        "avg_rating": 4.772427440633245
+      },
+      {
+        "month": 11,
+        "month_name": "十一月",
+        "comment_count": 2836,
+        "avg_rating": 4.827160493827161
+      },
+      {
+        "month": 12,
+        "month_name": "十二月",
+        "comment_count": 2858,
+        "avg_rating": 4.815913200723327
+      }
+    ],
+    "hourly_distribution": [
+      {
+        "hour": 0,
+        "time_period": "凌晨",
+        "comment_count": 981,
+        "avg_rating": 4.805876180482686,
+        "avg_sentiment": null
+      },
+      {
+        "hour": 1,
+        "time_period": "凌晨",
+        "comment_count": 463,
+        "avg_rating": 4.775824175824176,
+        "avg_sentiment": null
+      },
+      {
+        "hour": 2,
+        "time_period": "凌晨",
+        "comment_count": 219,
+        "avg_rating": 4.817757009345795,
+        "avg_sentiment": null
+      },
+      {
+        "hour": 3,
+        "time_period": "凌晨",
+        "comment_count": 158,
+        "avg_rating": 4.8441558441558445,
+        "avg_sentiment": null
+      },
+      {
+        "hour": 4,
+        "time_period": "凌晨",
+        "comment_count": 138,
+        "avg_rating": 4.731343283582089,
+        "avg_sentiment": null
+      },
+      {
+        "hour": 5,
+        "time_period": "凌晨",
+        "comment_count": 262,
+        "avg_rating": 4.848249027237354,
+        "avg_sentiment": null
+      },
+      {
+        "hour": 6,
+        "time_period": "上午",
+        "comment_count": 656,
+        "avg_rating": 4.75,
+        "avg_sentiment": null
+      },
+      {
+        "hour": 7,
+        "time_period": "上午",
+        "comment_count": 1033,
+        "avg_rating": 4.751248751248752,
+        "avg_sentiment": null
+      },
+      {
+        "hour": 8,
+        "time_period": "上午",
+        "comment_count": 1424,
+        "avg_rating": 4.743311641359364,
+        "avg_sentiment": null
+      },
+      {
+        "hour": 9,
+        "time_period": "上午",
+        "comment_count": 1896,
+        "avg_rating": 4.7957631721890275,
+        "avg_sentiment": null
+      },
+      {
+        "hour": 10,
+        "time_period": "上午",
+        "comment_count": 2316,
+        "avg_rating": 4.808510638297872,
+        "avg_sentiment": null
+      },
+      {
+        "hour": 11,
+        "time_period": "上午",
+        "comment_count": 2315,
+        "avg_rating": 4.807025344597599,
+        "avg_sentiment": null
+      },
+      {
+        "hour": 12,
+        "time_period": "下午",
+        "comment_count": 2055,
+        "avg_rating": 4.804488778054862,
+        "avg_sentiment": null
+      },
+      {
+        "hour": 13,
+        "time_period": "下午",
+        "comment_count": 2056,
+        "avg_rating": 4.788922155688622,
+        "avg_sentiment": null
+      },
+      {
+        "hour": 14,
+        "time_period": "下午",
+        "comment_count": 2205,
+        "avg_rating": 4.811049210770659,
+        "avg_sentiment": null
+      },
+      {
+        "hour": 15,
+        "time_period": "下午",
+        "comment_count": 2284,
+        "avg_rating": 4.802949061662199,
+        "avg_sentiment": null
+      },
+      {
+        "hour": 16,
+        "time_period": "下午",
+        "comment_count": 2348,
+        "avg_rating": 4.7979048450458315,
+        "avg_sentiment": null
+      },
+      {
+        "hour": 17,
+        "time_period": "下午",
+        "comment_count": 1953,
+        "avg_rating": 4.824088748019017,
+        "avg_sentiment": null
+      },
+      {
+        "hour": 18,
+        "time_period": "晚上",
+        "comment_count": 1764,
+        "avg_rating": 4.799189814814815,
+        "avg_sentiment": null
+      },
+      {
+        "hour": 19,
+        "time_period": "晚上",
+        "comment_count": 1888,
+        "avg_rating": 4.791327913279133,
+        "avg_sentiment": null
+      },
+      {
+        "hour": 20,
+        "time_period": "晚上",
+        "comment_count": 2206,
+        "avg_rating": 4.786809103576405,
+        "avg_sentiment": null
+      },
+      {
+        "hour": 21,
+        "time_period": "晚上",
+        "comment_count": 2410,
+        "avg_rating": 4.775010734220696,
+        "avg_sentiment": null
+      },
+      {
+        "hour": 22,
+        "time_period": "晚上",
+        "comment_count": 2554,
+        "avg_rating": 4.773166800966962,
+        "avg_sentiment": null
+      },
+      {
+        "hour": 23,
+        "time_period": "晚上",
+        "comment_count": 2124,
+        "avg_rating": 4.785505836575876,
+        "avg_sentiment": null
+      }
+    ],
+    "weekday_distribution": [
+      {
+        "day_of_week": 1,
+        "day_name": "周日",
+        "comment_count": 5780,
+        "avg_rating": 4.791828793774319
+      },
+      {
+        "day_of_week": 2,
+        "day_name": "周一",
+        "comment_count": 5468,
+        "avg_rating": 4.791462955998496
+      },
+      {
+        "day_of_week": 3,
+        "day_name": "周二",
+        "comment_count": 5417,
+        "avg_rating": 4.790398790398791
+      },
+      {
+        "day_of_week": 4,
+        "day_name": "周三",
+        "comment_count": 5244,
+        "avg_rating": 4.797959984307572
+      },
+      {
+        "day_of_week": 5,
+        "day_name": "周四",
+        "comment_count": 5197,
+        "avg_rating": 4.7994445546518545
+      },
+      {
+        "day_of_week": 6,
+        "day_name": "周五",
+        "comment_count": 5261,
+        "avg_rating": 4.7958585661261965
+      },
+      {
+        "day_of_week": 7,
+        "day_name": "周六",
+        "comment_count": 5341,
+        "avg_rating": 4.7828769764751256
+      }
+    ],
+    "recent_trends": [
+      {
+        "year": 2026,
+        "monthly_counts": {
+          "1": 345,
+          "3": 352,
+          "2": 395,
+          "4": 1
+        }
+      },
+      {
+        "year": 2025,
+        "monthly_counts": {
+          "12": 389,
+          "1": 1173,
+          "6": 697,
+          "3": 1337,
+          "5": 1620,
+          "9": 343,
+          "4": 1529,
+          "8": 604,
+          "7": 646,
+          "10": 432,
+          "11": 316,
+          "2": 1278
+        }
+      },
+      {
+        "year": 2024,
+        "monthly_counts": {
+          "12": 1275,
+          "1": 105,
+          "6": 334,
+          "3": 89,
+          "5": 271,
+          "9": 278,
+          "4": 164,
+          "8": 673,
+          "7": 360,
+          "10": 952,
+          "11": 1227,
+          "2": 214
+        }
+      }
+    ],
+    "time_patterns": {
+      "hour_sentiment_analysis": [],
+      "weekend_analysis": {
+        "工作日": {
+          "comment_count": 26587,
+          "avg_rating": 4.794951095991031,
+          "avg_sentiment": null
+        },
+        "周末": {
+          "comment_count": 11121,
+          "avg_rating": 4.787546125461255,
+          "avg_sentiment": null
+        }
+      }
+    }
+  },
+  "timestamp": "2026-04-15T16:23:45.016671"
+}

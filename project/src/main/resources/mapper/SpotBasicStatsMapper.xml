@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nit.project.mapper.SpotBasicStatsMapper">
+
+    <resultMap id="BaseResultMap" type="com.nit.project.entity.SpotBasicStats">
+        <id column="id" property="id"/>
+        <result column="poi_id" property="poiId"/>
+        <result column="name" property="name"/>
+        <result column="city" property="city"/>
+        <result column="total_comments" property="totalComments"/>
+        <result column="avg_rating" property="avgRating"/>
+        <result column="rating5_count" property="rating5Count"/>
+        <result column="rating4_count" property="rating4Count"/>
+        <result column="rating3_count" property="rating3Count"/>
+        <result column="rating2_count" property="rating2Count"/>
+        <result column="rating1_count" property="rating1Count"/>
+        <result column="avg_sentiment" property="avgSentiment"/>
+        <result column="positive_ratio" property="positiveRatio"/>
+        <result column="neutral_ratio" property="neutralRatio"/>
+        <result column="negative_ratio" property="negativeRatio"/>
+        <result column="yearly_distribution" property="yearlyDistribution"/>
+        <result column="monthly_distribution" property="monthlyDistribution"/>
+        <result column="created_at" property="createdAt"/>
+    </resultMap>
+
+    <select id="findByPoiId" resultMap="BaseResultMap">
+        SELECT * FROM spot_basic_stats WHERE poi_id = #{poiId}
+    </select>
+
+    <insert id="insert" parameterType="com.nit.project.entity.SpotBasicStats" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO spot_basic_stats (
+            poi_id, name, city, total_comments, avg_rating,
+            rating5_count, rating4_count, rating3_count, rating2_count, rating1_count,
+            avg_sentiment, positive_ratio, neutral_ratio, negative_ratio,
+            yearly_distribution, monthly_distribution, created_at
+        ) VALUES (
+            #{poiId}, #{name}, #{city}, #{totalComments}, #{avgRating},
+            #{rating5Count}, #{rating4Count}, #{rating3Count}, #{rating2Count}, #{rating1Count},
+            #{avgSentiment}, #{positiveRatio}, #{neutralRatio}, #{negativeRatio},
+            #{yearlyDistribution}, #{monthlyDistribution}, NOW()
+        )
+    </insert>
+
+    <update id="update" parameterType="com.nit.project.entity.SpotBasicStats">
+        UPDATE spot_basic_stats SET
+            name = #{name},
+            city = #{city},
+            total_comments = #{totalComments},
+            avg_rating = #{avgRating},
+            rating5_count = #{rating5Count},
+            rating4_count = #{rating4Count},
+            rating3_count = #{rating3Count},
+            rating2_count = #{rating2Count},
+            rating1_count = #{rating1Count},
+            avg_sentiment = #{avgSentiment},
+            positive_ratio = #{positiveRatio},
+            neutral_ratio = #{neutralRatio},
+            negative_ratio = #{negativeRatio},
+            yearly_distribution = #{yearlyDistribution},
+            monthly_distribution = #{monthlyDistribution}
+        WHERE poi_id = #{poiId}
+    </update>
+
+</mapper>

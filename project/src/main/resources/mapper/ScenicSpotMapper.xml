@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nit.project.mapper.ScenicSpotMapper">
+
+    <resultMap id="BaseResultMap" type="com.nit.project.entity.ScenicSpot">
+        <id column="id" property="id"/>
+        <result column="poi_id" property="poiId"/>
+        <result column="name" property="name"/>
+        <result column="city" property="city"/>
+        <result column="province" property="province"/>
+        <result column="rating" property="rating"/>
+        <result column="review_count" property="reviewCount"/>
+        <result column="price" property="price"/>
+        <result column="is_free" property="isFree"/>
+        <result column="level" property="level"/>
+        <result column="area" property="area"/>
+        <result column="latitude" property="latitude"/>
+        <result column="longitude" property="longitude"/>
+        <result column="introduction" property="introduction"/>
+        <result column="opening_hours" property="openingHours"/>
+        <result column="address" property="address"/>
+        <result column="tags" property="tags"/>
+        <result column="image_url" property="imageUrl"/>
+        <result column="status" property="status"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="recommend_status" property="recommendStatus"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="BaseResultMap">
+        SELECT * FROM scenic_spots ORDER BY rating DESC
+    </select>
+
+    <select id="findByPage" resultMap="BaseResultMap">
+        SELECT * FROM scenic_spots
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (name LIKE CONCAT('%', #{keyword}, '%') OR address LIKE CONCAT('%', #{keyword}, '%') OR province LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+        </where>
+        ORDER BY rating DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countByKeyword" resultType="int">
+        SELECT COUNT(*) FROM scenic_spots
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (name LIKE CONCAT('%', #{keyword}, '%') OR address LIKE CONCAT('%', #{keyword}, '%') OR province LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+        </where>
+    </select>
+
+    <select id="findById" resultMap="BaseResultMap">
+        SELECT * FROM scenic_spots WHERE id = #{id}
+    </select>
+
+    <select id="findByPoiId" resultMap="BaseResultMap">
+        SELECT * FROM scenic_spots WHERE poi_id = #{poiId}
+    </select>
+
+    <select id="findByCity" resultMap="BaseResultMap">
+        SELECT * FROM scenic_spots WHERE city = #{city}
+    </select>
+
+    <select id="findByProvince" resultMap="BaseResultMap">
+        SELECT * FROM scenic_spots WHERE province = #{province}
+    </select>
+
+    <!-- 热门景点查询（支持动态权重和人工干预） -->
+    <select id="findHotSpots" resultMap="BaseResultMap">
+        SELECT * FROM scenic_spots
+        <where>
+            <if test="city != null and city != ''">
+                AND city = #{city}
+            </if>
+            AND (recommend_status IS NULL OR recommend_status != -1)
+        </where>
+        ORDER BY
+            CASE WHEN recommend_status = 1 THEN 0 ELSE 1 END,
+            (review_count * #{countWeight} + rating * #{ratingWeight}) DESC
+        LIMIT #{limit}
+    </select>
+
+    <!-- 推荐状态查询 -->
+    <select id="findByRecommendStatus" resultMap="BaseResultMap">
+        SELECT * FROM scenic_spots
+        <where>
+            <if test="status != null">
+                AND recommend_status = #{status}
+            </if>
+        </where>
+        ORDER BY rating DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countByRecommendStatus" resultType="int">
+        SELECT COUNT(*) FROM scenic_spots
+        <where>
+            <if test="status != null">
+                AND recommend_status = #{status}
+            </if>
+        </where>
+    </select>
+
+    <update id="updateRecommendStatus">
+        UPDATE scenic_spots SET recommend_status = #{status} WHERE poi_id = #{poiId}
+    </update>
+
+    <update id="updateStatus">
+        UPDATE scenic_spots SET status = #{status} WHERE id = #{id}
+    </update>
+
+    <select id="count" resultType="int">
+        SELECT COUNT(*) FROM scenic_spots
+    </select>
+
+    <insert id="insert" parameterType="com.nit.project.entity.ScenicSpot" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO scenic_spots (poi_id, name, city, province, rating, review_count, price, is_free, level, area, latitude, longitude, introduction, opening_hours, address, tags, image_url)
+        VALUES (#{poiId}, #{name}, #{city}, #{province}, #{rating}, #{reviewCount}, #{price}, #{isFree}, #{level}, #{area}, #{latitude}, #{longitude}, #{introduction}, #{openingHours}, #{address}, #{tags}, #{imageUrl})
+    </insert>
+
+    <update id="update" parameterType="com.nit.project.entity.ScenicSpot">
+        UPDATE scenic_spots SET name=#{name}, city=#{city}, province=#{province}, rating=#{rating}, review_count=#{reviewCount}, price=#{price}, is_free=#{isFree}, level=#{level}, area=#{area}, latitude=#{latitude}, longitude=#{longitude}, introduction=#{introduction}, opening_hours=#{openingHours}, address=#{address}, tags=#{tags}, image_url=#{imageUrl}, status=#{status}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM scenic_spots WHERE id = #{id}
+    </delete>
+
+</mapper>

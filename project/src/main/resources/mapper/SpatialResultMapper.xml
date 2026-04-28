@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nit.project.mapper.SpatialResultMapper">
+
+    <resultMap id="BaseResultMap" type="com.nit.project.entity.SpatialResult">
+        <id column="id" property="id"/>
+        <result column="city" property="city"/>
+        <result column="province" property="province"/>
+        <result column="spot_count" property="spotCount"/>
+        <result column="latitude" property="latitude"/>
+        <result column="longitude" property="longitude"/>
+        <result column="avg_rating" property="avgRating"/>
+        <result column="avg_price" property="avgPrice"/>
+        <result column="created_at" property="createdAt"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="BaseResultMap">
+        SELECT * FROM spatial_results ORDER BY spot_count DESC
+    </select>
+
+    <select id="findById" resultMap="BaseResultMap">
+        SELECT * FROM spatial_results WHERE id = #{id}
+    </select>
+
+    <select id="findByProvince" resultMap="BaseResultMap">
+        SELECT * FROM spatial_results WHERE province = #{province}
+    </select>
+
+    <select id="count" resultType="int">
+        SELECT COUNT(*) FROM spatial_results
+    </select>
+
+    <insert id="insert" parameterType="com.nit.project.entity.SpatialResult" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO spatial_results (city, province, spot_count, latitude, longitude, avg_rating, avg_price)
+        VALUES (#{city}, #{province}, #{spotCount}, #{latitude}, #{longitude}, #{avgRating}, #{avgPrice})
+    </insert>
+
+</mapper>

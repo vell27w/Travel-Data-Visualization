@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nit.project.mapper.SpotAnalysisResultMapper">
+
+    <resultMap id="BaseResultMap" type="com.nit.project.entity.SpotAnalysisResult">
+        <id column="id" property="id"/>
+        <result column="poi_id" property="poiId"/>
+        <result column="name" property="name"/>
+        <result column="city" property="city"/>
+        <result column="total_comments" property="totalComments"/>
+        <result column="avg_rating" property="avgRating"/>
+        <result column="rating_5_count" property="rating5Count"/>
+        <result column="rating_4_count" property="rating4Count"/>
+        <result column="rating_3_count" property="rating3Count"/>
+        <result column="rating_2_count" property="rating2Count"/>
+        <result column="rating_1_count" property="rating1Count"/>
+        <result column="avg_sentiment" property="avgSentiment"/>
+        <result column="positive_ratio" property="positiveRatio"/>
+        <result column="negative_ratio" property="negativeRatio"/>
+        <result column="neutral_ratio" property="neutralRatio"/>
+        <result column="positive_keywords" property="positiveKeywords"/>
+        <result column="negative_keywords" property="negativeKeywords"/>
+        <result column="keywords" property="keywords"/>
+        <result column="yearly_distribution" property="yearlyDistribution"/>
+        <result column="monthly_distribution" property="monthlyDistribution"/>
+        <result column="aspect_scores" property="aspectScores"/>
+        <result column="user_personas" property="userPersonas"/>
+        <result column="core_complaints" property="coreComplaints"/>
+        <result column="highlight_quotes" property="highlightQuotes"/>
+        <result column="created_at" property="createdAt"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="BaseResultMap">
+        SELECT * FROM spot_analysis_results ORDER BY total_comments DESC
+    </select>
+
+    <select id="findById" resultMap="BaseResultMap">
+        SELECT * FROM spot_analysis_results WHERE id = #{id}
+    </select>
+
+    <select id="findByPoiId" resultMap="BaseResultMap">
+        SELECT * FROM spot_analysis_results WHERE poi_id = #{poiId}
+    </select>
+
+    <select id="findByCity" resultMap="BaseResultMap">
+        SELECT * FROM spot_analysis_results WHERE city = #{city}
+    </select>
+
+    <select id="count" resultType="int">
+        SELECT COUNT(*) FROM spot_analysis_results
+    </select>
+
+    <insert id="insert" parameterType="com.nit.project.entity.SpotAnalysisResult" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO spot_analysis_results (poi_id, name, city, total_comments, avg_rating,
+            rating_5_count, rating_4_count, rating_3_count, rating_2_count, rating_1_count,
+            avg_sentiment, positive_ratio, negative_ratio, neutral_ratio,
+            positive_keywords, negative_keywords, keywords, yearly_distribution, monthly_distribution,
+            aspect_scores, user_personas, core_complaints, highlight_quotes)
+        VALUES (#{poiId}, #{name}, #{city}, #{totalComments}, #{avgRating},
+            #{rating5Count}, #{rating4Count}, #{rating3Count}, #{rating2Count}, #{rating1Count},
+            #{avgSentiment}, #{positiveRatio}, #{negativeRatio}, #{neutralRatio},
+            #{positiveKeywords}, #{negativeKeywords}, #{keywords}, #{yearlyDistribution}, #{monthlyDistribution},
+            #{aspectScores}, #{userPersonas}, #{coreComplaints}, #{highlightQuotes})
+    </insert>
+
+    <!-- 批量插入或更新（按需分析时使用） -->
+    <insert id="upsert" parameterType="com.nit.project.entity.SpotAnalysisResult">
+        INSERT INTO spot_analysis_results (poi_id, name, city, total_comments, avg_rating,
+            rating_5_count, rating_4_count, rating_3_count, rating_2_count, rating_1_count,
+            avg_sentiment, positive_ratio, negative_ratio, neutral_ratio,
+            positive_keywords, negative_keywords, keywords, yearly_distribution, monthly_distribution,
+            aspect_scores, user_personas, core_complaints, highlight_quotes, created_at)
+        VALUES (#{poiId}, #{name}, #{city}, #{totalComments}, #{avgRating},
+            #{rating5Count}, #{rating4Count}, #{rating3Count}, #{rating2Count}, #{rating1Count},
+            #{avgSentiment}, #{positiveRatio}, #{negativeRatio}, #{neutralRatio},
+            #{positiveKeywords}, #{negativeKeywords}, #{keywords}, #{yearlyDistribution}, #{monthlyDistribution},
+            #{aspectScores}, #{userPersonas}, #{coreComplaints}, #{highlightQuotes}, NOW())
+        ON DUPLICATE KEY UPDATE
+            name = VALUES(name),
+            city = VALUES(city),
+            total_comments = VALUES(total_comments),
+            avg_rating = VALUES(avg_rating),
+            rating_5_count = VALUES(rating_5_count),
+            rating_4_count = VALUES(rating_4_count),
+            rating_3_count = VALUES(rating_3_count),
+            rating_2_count = VALUES(rating_2_count),
+            rating_1_count = VALUES(rating_1_count),
+            avg_sentiment = VALUES(avg_sentiment),
+            positive_ratio = VALUES(positive_ratio),
+            negative_ratio = VALUES(negative_ratio),
+            neutral_ratio = VALUES(neutral_ratio),
+            positive_keywords = VALUES(positive_keywords),
+            negative_keywords = VALUES(negative_keywords),
+            keywords = VALUES(keywords),
+            yearly_distribution = VALUES(yearly_distribution),
+            monthly_distribution = VALUES(monthly_distribution),
+            aspect_scores = VALUES(aspect_scores),
+            user_personas = VALUES(user_personas),
+            core_complaints = VALUES(core_complaints),
+            highlight_quotes = VALUES(highlight_quotes)
+    </insert>
+
+    <delete id="deleteByPoiId">
+        DELETE FROM spot_analysis_results WHERE poi_id = #{poiId}
+    </delete>
+
+</mapper>

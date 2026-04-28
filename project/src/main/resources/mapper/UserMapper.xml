@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nit.project.mapper.UserMapper">
+
+    <resultMap id="BaseResultMap" type="com.nit.project.entity.User">
+        <id column="id" property="id"/>
+        <result column="username" property="username"/>
+        <result column="password" property="password"/>
+        <result column="email" property="email"/>
+        <result column="role" property="role"/>
+        <result column="avatar" property="avatar"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <select id="findById" resultMap="BaseResultMap">
+        SELECT * FROM users WHERE id = #{id}
+    </select>
+
+    <select id="findByUsername" resultMap="BaseResultMap">
+        SELECT * FROM users WHERE username = #{username}
+    </select>
+
+    <insert id="insert" parameterType="com.nit.project.entity.User" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO users (username, password, email, role, avatar)
+        VALUES (#{username}, #{password}, #{email}, #{role}, #{avatar})
+    </insert>
+
+    <update id="update" parameterType="com.nit.project.entity.User">
+        UPDATE users SET username=#{username}, password=#{password}, email=#{email}, role=#{role}, avatar=#{avatar}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM users WHERE id = #{id}
+    </delete>
+
+    <select id="findAll" resultMap="BaseResultMap">
+        SELECT * FROM users ORDER BY created_at DESC
+    </select>
+
+    <select id="findByPage" resultMap="BaseResultMap">
+        SELECT * FROM users ORDER BY created_at DESC LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+    <select id="countAll" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM users
+    </select>
+
+</mapper>

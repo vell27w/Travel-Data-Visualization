@@ -1,0 +1,60 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.venv/
+venv/
+env/
+
+# --- Java / Spring Boot ---
+target/
+*.class
+*.jar
+*.war
+*.log
+spring-boot.log
+springboot.log
+application-local.properties
+application-dev.properties
+
+# --- Maven ---
+log/
+
+# --- Vue / Node ---
+vue-project/node_modules/
+vue-project/dist/
+vue-project/.env.local
+vue-project/*.log
+npm-debug.log*
+
+# --- IDE / 编辑器 ---
+.vscode/
+.idea/
+*.iml
+*.swp
+*.swo
+*~
+
+# --- Windows ---
+desktop.ini
+Thumbs.db
+
+# --- 工具配置（个人） ---
+.claude/
+.conda/
+.playwright-mcp/
+
+# --- 数据集 / 大文件 ---
+*.csv
+!ctrip_scenic_all.csv
+
+# --- 截图 / 杂项 ---
+*.png
+*.jpg
+*.jpeg
+*.docx

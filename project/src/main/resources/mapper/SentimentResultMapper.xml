@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nit.project.mapper.SentimentResultMapper">
+
+    <resultMap id="BaseResultMap" type="com.nit.project.entity.SentimentResult">
+        <id column="id" property="id"/>
+        <result column="poi_id" property="poiId"/>
+        <result column="name" property="name"/>
+        <result column="city" property="city"/>
+        <result column="comment_count" property="commentCount"/>
+        <result column="avg_sentiment" property="avgSentiment"/>
+        <result column="avg_user_rating" property="avgUserRating"/>
+        <result column="positive_ratio" property="positiveRatio"/>
+        <result column="negative_ratio" property="negativeRatio"/>
+        <result column="neutral_ratio" property="neutralRatio"/>
+        <result column="created_at" property="createdAt"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="BaseResultMap">
+        SELECT * FROM sentiment_results ORDER BY comment_count DESC
+    </select>
+
+    <select id="findById" resultMap="BaseResultMap">
+        SELECT * FROM sentiment_results WHERE id = #{id}
+    </select>
+
+    <select id="findByPoiId" resultMap="BaseResultMap">
+        SELECT * FROM sentiment_results WHERE poi_id = #{poiId}
+    </select>
+
+    <select id="findByCity" resultMap="BaseResultMap">
+        SELECT * FROM sentiment_results WHERE city = #{city}
+    </select>
+
+    <select id="count" resultType="int">
+        SELECT COUNT(*) FROM sentiment_results
+    </select>
+
+    <insert id="insert" parameterType="com.nit.project.entity.SentimentResult" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO sentiment_results (poi_id, name, city, comment_count, avg_sentiment, avg_user_rating, positive_ratio, negative_ratio, neutral_ratio)
+        VALUES (#{poiId}, #{name}, #{city}, #{commentCount}, #{avgSentiment}, #{avgUserRating}, #{positiveRatio}, #{negativeRatio}, #{neutralRatio})
+    </insert>
+
+</mapper>

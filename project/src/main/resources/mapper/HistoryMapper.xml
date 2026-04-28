@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nit.project.mapper.HistoryMapper">
+
+    <resultMap id="BaseResultMap" type="com.nit.project.entity.History">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="poi_id" property="poiId"/>
+        <result column="action_type" property="actionType"/>
+        <result column="created_at" property="createdAt"/>
+    </resultMap>
+
+    <resultMap id="ScenicSpotResultMap" type="com.nit.project.entity.ScenicSpot">
+        <id column="id" property="id"/>
+        <result column="poi_id" property="poiId"/>
+        <result column="name" property="name"/>
+        <result column="city" property="city"/>
+        <result column="province" property="province"/>
+        <result column="rating" property="rating"/>
+        <result column="review_count" property="reviewCount"/>
+        <result column="price" property="price"/>
+        <result column="is_free" property="isFree"/>
+        <result column="level" property="level"/>
+        <result column="area" property="area"/>
+        <result column="latitude" property="latitude"/>
+        <result column="longitude" property="longitude"/>
+        <result column="introduction" property="introduction"/>
+        <result column="opening_hours" property="openingHours"/>
+        <result column="address" property="address"/>
+        <result column="tags" property="tags"/>
+    </resultMap>
+
+    <select id="findByUserId" resultMap="ScenicSpotResultMap">
+        SELECT s.* FROM scenic_spots s
+        INNER JOIN history h ON s.poi_id = h.poi_id
+        WHERE h.user_id = #{userId}
+        ORDER BY h.created_at DESC
+    </select>
+
+    <select id="findRecentByUserId" resultMap="ScenicSpotResultMap">
+        SELECT s.* FROM scenic_spots s
+        INNER JOIN history h ON s.poi_id = h.poi_id
+        WHERE h.user_id = #{userId}
+        ORDER BY h.created_at DESC
+        LIMIT #{limit}
+    </select>
+
+    <!-- 如果记录已存在则更新 created_at，否则插入新记录 -->
+    <insert id="insert" parameterType="com.nit.project.entity.History">
+        INSERT INTO history (user_id, poi_id, action_type)
+        SELECT #{userId}, #{poiId}, #{actionType}
+        FROM DUAL WHERE NOT EXISTS (
+            SELECT 1 FROM history WHERE user_id = #{userId} AND poi_id = #{poiId}
+        )
+    </insert>
+
+    <update id="updateTimestamp">
+        UPDATE history SET created_at = NOW() WHERE user_id = #{userId} AND poi_id = #{poiId}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM history WHERE id = #{id}
+    </delete>
+
+    <delete id="deleteByUserId">
+        DELETE FROM history WHERE user_id = #{userId}
+    </delete>
+
+    <delete id="deleteOldByUserId">
+        DELETE FROM history WHERE user_id = #{userId} AND id NOT IN (
+            SELECT id FROM (
+                SELECT id FROM history WHERE user_id = #{userId} ORDER BY created_at DESC LIMIT #{keep}
+            ) AS tmp
+        )
+    </delete>
+
+</mapper>
